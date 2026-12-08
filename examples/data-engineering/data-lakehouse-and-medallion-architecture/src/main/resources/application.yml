@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: data-engineering-data-lakehouse-and-medallion-architecture
+  datasource:
+    url: jdbc:h2:mem:data-engineering-data-lakehouse-and-medallion-architecture;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true          # http://localhost:8080/h2-console  (JDBC URL above)
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    defer-datasource-initialization: true   # data.sql (if present) runs after tables exist
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+server:
+  port: 8080
+
+lakehouse:
+  quality:
+    max-reject-rate: 0.10    # more than 10% rejected rows blocks Silver and Gold
+  schedule:
+    enabled: false           # set true to run the nightly batch
+    cron: "0 30 2 * * *"     # 02:30 every night
+    source-file: pos-2026-12-07.csv
