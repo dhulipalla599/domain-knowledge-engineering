@@ -1,0 +1,11 @@
+-- Incidents get ids 1..3 in insert order.
+INSERT INTO incident (site_id, status, priority, impacted_subscribers, alarm_count, assignee, root_cause_code, detected_at, restored_at)
+VALUES ('SITE-NW-0077', 'ACKNOWLEDGED', 'P2', 350, 2, 'field-ops-east', NULL, TIMESTAMP WITH TIME ZONE '2026-12-15 13:40:00+00', NULL),
+       ('SITE-NW-0310', 'RESTORED', 'P3', 40, 1, 'noc-tier2', 'POWER_MAINS_FAILURE', TIMESTAMP WITH TIME ZONE '2026-12-15 09:10:00+00', TIMESTAMP WITH TIME ZONE '2026-12-15 10:05:00+00'),
+       ('SITE-NW-0005', 'CLOSED', 'P2', 120, 3, 'noc-tier2', 'FIBRE_CUT', TIMESTAMP WITH TIME ZONE '2026-12-14 22:15:00+00', TIMESTAMP WITH TIME ZONE '2026-12-15 03:40:00+00');
+
+INSERT INTO alarm (source_alarm_id, site_id, alarm_type, severity, raised_at, incident_id)
+VALUES ('EMS-EAST-880101', 'SITE-NW-0077', 'CELL_UNAVAILABLE', 'MAJOR', TIMESTAMP WITH TIME ZONE '2026-12-15 13:40:00+00', 1),
+       ('EMS-EAST-880102', 'SITE-NW-0077', 'S1_LINK_DOWN', 'MAJOR', TIMESTAMP WITH TIME ZONE '2026-12-15 13:41:30+00', 1),
+       ('EMS-WEST-550201', 'SITE-NW-0310', 'MAINS_POWER_LOSS', 'MINOR', TIMESTAMP WITH TIME ZONE '2026-12-15 09:10:00+00', 2),
+       ('EMS-NORTH-120301', 'SITE-NW-0005', 'LOSS_OF_SIGNAL', 'MAJOR', TIMESTAMP WITH TIME ZONE '2026-12-14 22:15:00+00', 3);
