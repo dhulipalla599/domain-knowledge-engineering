@@ -1,0 +1,5 @@
+customer_id,name,email,region,segment
+C-1001,Priya Raman,priya.raman@example.com,South,STANDARD
+C-1002,Tom Adeyemi,tom.adeyemi@example.com,East,GOLD
+C-1003,Elena Marquez,elena.m@example.com,East,STANDARD
+C-1004,Jonas Berg,jonas.berg@example.com,South,STANDARD
