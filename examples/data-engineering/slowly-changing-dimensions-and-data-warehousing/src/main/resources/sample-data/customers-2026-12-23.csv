@@ -1,0 +1,3 @@
+customer_id,name,email,region,segment
+C-1002,Tom Adeyemi,tom.adeyemi@example.com,East,GOLD
+C-1002,Tom Adeyemi,tom.adeyemi@example.com,North,GOLD
